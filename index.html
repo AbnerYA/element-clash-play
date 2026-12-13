@@ -6584,7 +6584,8 @@ function* resolveToken(G,p,lane,a){
     cleanArmies(G,foe);cleanArmies(G,i);yield* resolveHold(G);if(G.over)return;
   }
   if(!fside.armies.length&&foeEls.length)yield {ev:'tokenCheck',p:i,lane:lane.key,army:a.id,el:a.el,def:foe,foeEls:[],result:'undefended',after:true};
-  if(!fside.armies.length&&G.C.TRACKS){G.stats.undefended++;var hb0=p.hand.length;yield* drawPick(G,p,1,'undefended');
+  if(!fside.armies.length&&G.C.ED_SPECIAL){if(a.n>0){G.stats.undefended++;a.n=a.n+1;yield {ev:'edUndefended',p:i,lane:lane.key,army:a.id,n:a.n}}}   /* 特化版：無人防守＝這支軍隊武力片 +1 片 */
+  else if(!fside.armies.length&&G.C.TRACKS){G.stats.undefended++;var hb0=p.hand.length;yield* drawPick(G,p,1,'undefended');
     if(p.hand.length>hb0)yield {ev:'undefended',p:i,lane:lane.key,card:p.hand[p.hand.length-1]};yield* capHand(G,p)}
   else if(!fside.armies.length&&G.recruit.length){
     G.stats.undefended++;
@@ -9093,6 +9094,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=API;else root.QA=A
     case 'spentBack': log(e.p,'回合','花費區的 '+e.n+' 張牌放回傭兵貿易軌。');render();await sleep(300);break;
     case 'rrefill': render();await sleep(300);break;
     case 'rwin': log(e.p,'外交','得標外交卡 #'+e.id+'（'+rdesc(e.id)+'）。');A.float(seatStat(e.p,'score'),'得標 #'+e.id,'word');render();await sleep(550);break;
+    case 'edUndefended':{log(e.p,'war','對面無人防守，這支軍隊武力片 +1 片（剩 '+e.n+' 片）。');render();var uc=$('#battle-ring .chip[data-id="'+e.army+'"]');if(uc){UI.fx(uc,'score');A.float(uc,'+1 片','gain')}await sleep(600);break;}
     case 'edStrike':{render();var sc=$('#battle-ring .chip[data-id="'+e.army+'"]');if(sc){UI.fx(sc,'hit');A.float(sc,e.flip?'翻面':'−1 片','dmg')}await sleep(450);break;}
     case 'edMove': log(e.p,'auto',e.why+'：戰線 '+e.from+' → '+e.to);render();await sleep(250);break;
     case 'edLandmark': log(e.p,'auto',(e.recover?'收復':'攻下')+e.name+(e.reward?'，勝利需求 −'+e.reward:'')+(e.sp?'，獲得 '+e.sp+' 戰略點':''));break;
@@ -9212,11 +9214,11 @@ if(typeof module!=='undefined'&&module.exports)module.exports=API;else root.QA=A
     var lane=$('#lane-'+LANE_UI[e.lane]),side=sideEl(e.lane,e.p),chip=side&&side.querySelector('.chip[data-el="'+e.el+'"]');
     if(!lane)return;
     var inv3Def=P(e.def)&&P(e.def).tactics.some(function(t){return t.id==='investigate'&&t.lv>=3&&!t.hidden});
-    var counterLoss=1+(inv3Def?1:0)+(P(e.def).tech.fire>=R.STAR_AT[4]?1:0);
+    var counterLoss=G.C.ED_SPECIAL?1:1+(inv3Def?1:0)+(P(e.def).tech.fire>=R.STAR_AT[4]?1:0);
     var RES={counter:['克制！','剋 '+EI(R.BEATS[e.el])+'：'+(G.C.COUNTER_SELF?'自己這支 +1 片':'對方那支 −1 片'),'good'],
       countered:['被克制！','被 '+EI(R.BEATEN_BY[e.el])+' 克制：自己這支 −'+counterLoss+' 片','bad'],
       both:['雙向克制！','剋 '+EI(R.BEATS[e.el])+'（敵 −1 片），且被 '+EI(R.BEATEN_BY[e.el])+' 克制（己 −'+counterLoss+' 片）','bad'],
-      undefended:['無人防守！',e.after?'對面的軍隊被打光了，從傭兵貿易軌拿 1 張':'對面沒有軍隊，從傭兵貿易軌拿 1 張','good'],
+      undefended:['無人防守！',(e.after?'對面的軍隊被打光了，':'對面沒有軍隊，')+(G.C.ED_SPECIAL?'這支軍隊武力片 +1 片':'從傭兵貿易軌拿 1 張'),'good'],
       none:[G.C.COUNTER_OFFENSE?'沒有克制':'未被克制',G.C.COUNTER_OFFENSE?'對面沒有 '+EI(R.BEATS[e.el])+' 或 '+EI(R.BEATEN_BY[e.el])+' 軍':'對面沒有 '+EI(R.BEATEN_BY[e.el])+' 軍','mute']}[e.result];
     var foe=e.result==='undefended'?'<span class="jempty">空</span>':e.foeEls.map(function(x){var hit=(x===R.BEATS[e.el]&&(e.result==='counter'||e.result==='both'))||(x===R.BEATEN_BY[e.el]&&(e.result==='countered'||e.result==='both'));return '<span class="'+(hit?'jhit':'')+'">'+elIc(x)+'</span>'}).join('');
     lane.classList.add('judging');if(chip)chip.classList.add('judging');
