@@ -3984,6 +3984,11 @@ em.pl-tag.me{
 #view-game .edb-card .edb-row .ed-place[aria-disabled=false]{opacity:1;background:#3a2f22;border-style:solid;box-shadow:0 0 8px #e9c46a}
 #view-game .edb-card .edb-row .ed-place-warning{width:100%;font-size:10px}
 #view-game .edb-card .edb-row .ed-place-warning .ic{width:12px;height:12px;vertical-align:middle}
+#view-game .edb-card .edb-row.edb-one{flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 6px}
+#view-game .edb-card .edb-one>.edb-mine{display:flex;align-items:center;gap:4px;flex:0 1 auto;flex-wrap:wrap;min-width:0;min-height:24px;border:0;padding:0;margin:0;background:none}
+#view-game .edb-card .edb-one>.edb-them{display:flex;align-items:center;justify-content:flex-end;gap:4px;flex:1 1 auto;flex-wrap:wrap;min-width:0;min-height:24px;margin-left:auto}
+#view-game .edb-card .edb-one .ed-place{margin-left:0}
+#view-game .edb-card .edb-one>.edb-mine.ed-slot-ready{background:#25453f;border-radius:5px;padding:2px 4px}
 #view-game #ed-victory{display:flex!important;align-items:center;gap:8px;padding:5px 8px}
 #view-game #ed-victory .edv-me{display:flex;align-items:center;gap:5px;background:#2a231e;border:2px solid #e9c46a;border-radius:10px;padding:3px 8px}
 #view-game #ed-victory .edv-me b{font-size:24px;font-weight:900;line-height:1}
@@ -4357,12 +4362,12 @@ em.pl-tag.me{
       </div>
 
 </section><details id="ed-recruit"><summary><strong>招募與聖物</strong><span id="ed-recruit-wallet"></span></summary><div id="ed-recruit-cards"></div></details>
-<details id="ed-diplomacy-track"><summary>外交軌</summary>  <section class="panel" id="tech-board">
+<div id="ed-diplomacy-track">  <section class="panel" id="tech-board">
     <span class="plaque">外交</span>
     <div id="tech-grid"></div>
   </section>
 
-</details></div>
+</div></div>
   <section class="panel" id="control">
     <div id="phase-bar">
       <span class="phase" data-phase="war" data-hint="開戰：軍隊跑分">開戰</span>
@@ -5328,9 +5333,11 @@ em.pl-tag.me{
     var track='<div class="edb-track edb-'+side+'" role="meter" aria-label="'+foe.order+'P 戰線" aria-valuemin="-20" aria-valuemax="20" aria-valuenow="'+pos+'">'+'<div class="edb-half">'+out.join('')+'</div>'+foeEnd+'</div>';
     var fs=row[ends[1]], ms=row[ends[0]];
     var card='<div class="edb-card edb-c'+side+'">'+
-      '<div class="edb-row c-'+ends[1]+'"><span class="edb-who tag">'+foe.order+'P</span>'+(fs.fort?edMark('shield'):'')+fs.armies.map(chip).join('')+(foe.tactics||[]).map(edCap).join('')+'</div>'+
-      '<div class="edb-row ed-slot ed-own-slot c-'+ends[0]+'"><span class="edb-who"></span>'+(ms.fort?edMark('shield'):'')+ms.armies.map(chip).join('')+
-        '<button type="button" class="ed-place" data-ed-deploy="'+row.ed.key+'" aria-disabled="true" aria-label="放置軍隊">＋</button><small class="ed-place-warning"></small></div></div>';
+      '<div class="edb-row edb-one">'+
+      '<div class="edb-mine ed-slot ed-own-slot c-'+ends[0]+'"><span class="edb-who"></span>'+(ms.fort?edMark('shield'):'')+ms.armies.map(chip).join('')+
+        '<button type="button" class="ed-place" data-ed-deploy="'+row.ed.key+'" aria-disabled="true" aria-label="放置軍隊">＋</button><small class="ed-place-warning"></small></div>'+
+      '<div class="edb-them c-'+ends[1]+'">'+(fs.fort?edMark('shield'):'')+fs.armies.map(chip).join('')+(foe.tactics||[]).map(edCap).join('')+'<span class="edb-who tag">'+foe.order+'P</span></div>'+
+      '</div></div>';
     return track+card;
   }
   function edLane(s,lane){
