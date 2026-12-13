@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta name="robots" content="noindex,nofollow">
 <meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>元素爭霸・特化版</title>
 <style>
@@ -3929,6 +3929,10 @@ em.pl-tag.me{
 #view-game .edb-half{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;height:30px;padding:0 6px}
 #view-game .edb-foe{flex:none;width:8px;height:30px;display:grid;place-items:center}
 #view-game .edb-foe i{width:8px;height:22px;border-radius:3px;background:var(--pc)}
+#view-game .edb-track .edb-foe{width:auto;min-width:20px;height:30px;padding:0 3px;border-radius:5px;background:var(--pc);color:#10131a;font-size:10px;font-weight:900;line-height:30px}
+#view-game .edb-card .edb-who.tag{width:auto;min-width:20px;align-self:center;height:18px;padding:0 3px;display:grid;place-items:center;color:#10131a;font-size:10px;font-weight:900}
+#view-game #ed-victory .edv-opp em{min-width:18px;padding:0 2px;border-radius:4px;background:var(--pc);color:#10131a;font-style:normal;font-size:10px;font-weight:900;text-align:center;margin-right:2px}
+#view-game #ed-victory .edv-opp u{display:inline-flex;align-items:center;gap:1px;text-decoration:none;margin-left:4px;opacity:.9}
 #view-game .edb-cells{display:flex;gap:1px;align-items:center}
 #view-game .edb-c{width:5px;height:16px;border-radius:2px;background:#3a322b;border:1px solid #4d443a}
 #view-game .edb-c.z{width:3px;height:24px;background:#8a7d64;border:0}
@@ -4010,10 +4014,6 @@ em.pl-tag.me{
 #view-game .edb-lab.gift .ic{width:14px!important;height:14px!important;opacity:.85}
 #view-game #ed-economy #trade-board.tracks{position:relative}
 #view-game #ed-sp-tiers{display:none!important}
-#view-game .ed-trk-sp{position:absolute;right:8px;bottom:6px;z-index:3;display:flex;align-items:center;gap:4px;padding:3px 6px;border:1px solid #c9a55a;border-radius:6px;background:#1b1410e6;color:#fae4b9;font-size:11px;font-weight:800}
-#view-game .ed-trk-sp span{display:inline-flex;align-items:center;gap:1px;background:#2a231e;border-radius:4px;padding:0 4px}
-#view-game .ed-trk-sp b{margin:0 2px;color:#c9a55a}
-#view-game .ed-trk-sp .ic{width:14px;height:14px}
 #view-game #battle-ring.ed-field .lane{position:relative!important;inset:auto!important;transform:none!important;display:block!important;width:auto!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding:0!important;background:none!important;overflow:visible!important;opacity:1!important;pointer-events:auto!important}
 #view-game #battle-ring.ed-field .lane::before,#view-game #battle-ring.ed-field .lane::after{display:none!important}
 #view-game #ed-victory,#view-game .ed-front{border:1px solid #96794b;border-radius:7px;background:#182128;color:#f8ead2;padding:5px 8px}
@@ -4077,6 +4077,14 @@ em.pl-tag.me{
 .ed-v10 #app #ed-commerce #trade-board .trk-stop{min-height:28px;z-index:2}
 .ed-v10 #app #ed-commerce #trade-board.tracks:not(.collapsed){height:160px!important;min-height:160px!important}
 .ed-v10 #app #ed-commerce #trade-board.tracks:not(.collapsed) .trk-stop{top:120px!important}
+.ed-v10 #app #ed-commerce #trade-board.tracks:not(.collapsed){height:178px!important;min-height:178px!important}
+.ed-v10 #app #ed-commerce #trade-board .trk-grid{height:113px!important;grid-template-rows:14px repeat(4,17px) 15px!important}
+.ed-v10 #app #ed-commerce #trade-board.tracks:not(.collapsed) .trk-stop{top:142px!important;right:auto!important;left:50%;transform:translateX(-50%);white-space:nowrap}
+#view-game .ed-sph{display:grid;place-items:center}
+#view-game .ed-sph .ic{width:12px;height:12px;color:#c9a55a}
+#view-game .ed-spc{display:flex;align-items:center;justify-content:center;height:15px;border-radius:3px;font-size:9px;font-weight:900;color:#fae4b9;white-space:nowrap}
+#view-game .ed-spc.on{background:#3a2a12;box-shadow:inset 0 0 0 1px #c9a55a99}
+#view-game .ed-spc .ic{width:10px;height:10px;flex:none}
 /* 外交圖示、名稱和棋子各有自己的列，五星首達獎勵與名稱同列。 */
 .ed-v10 #app #tech-board #tech-grid.horiz{height:auto;grid-template-rows:16px repeat(4,minmax(50px,auto))}
 .ed-v10 #app #tech-board #tech-grid.horiz .tc.ms{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:13px auto 10px}
@@ -5306,11 +5314,11 @@ em.pl-tag.me{
       if([-16,-8,8,16].indexOf(u)>=0||(u===-2&&w[0]>-2)||(u===2&&w[1]<2))out.push('<span class="edb-d'+(painted(u)?' '+col:'')+'"></span>');
     }
     flush();
-    var foeEnd='<span class="edb-foe c-'+ends[1]+'" aria-label="'+foe.order+'P"><i></i></span>';
+    var foeEnd='<span class="edb-foe c-'+ends[1]+'" aria-label="'+foe.order+'P">'+foe.order+'P</span>';
     var track='<div class="edb-track edb-'+side+'" role="meter" aria-label="'+foe.order+'P 戰線" aria-valuemin="-20" aria-valuemax="20" aria-valuenow="'+pos+'">'+'<div class="edb-half">'+out.join('')+'</div>'+foeEnd+'</div>';
     var fs=row[ends[1]], ms=row[ends[0]];
     var card='<div class="edb-card edb-c'+side+'">'+
-      '<div class="edb-row c-'+ends[1]+'"><span class="edb-who"></span>'+(fs.fort?edMark('shield'):'')+fs.armies.map(chip).join('')+(foe.tactics||[]).map(edCap).join('')+'</div>'+
+      '<div class="edb-row c-'+ends[1]+'"><span class="edb-who tag">'+foe.order+'P</span>'+(fs.fort?edMark('shield'):'')+fs.armies.map(chip).join('')+(foe.tactics||[]).map(edCap).join('')+'</div>'+
       '<div class="edb-row ed-slot ed-own-slot c-'+ends[0]+'"><span class="edb-who"></span>'+(ms.fort?edMark('shield'):'')+ms.armies.map(chip).join('')+
         '<button type="button" class="ed-place" data-ed-deploy="'+row.ed.key+'" aria-disabled="true" aria-label="放置軍隊">＋</button><small class="ed-place-warning"></small></div></div>';
     return track+card;
@@ -5426,11 +5434,12 @@ em.pl-tag.me{
         h+='<span class="trk-el el-'+el+(can?' can':'')+'" data-pick="'+el+'">'+ic('i-'+el)+arrHtml(el)+'</span>'+row.map(function(c,k){var cls='';
           if(c){pos++;if(sel&&sel.el===el&&pos<=sel.n)cls=' sel';else if(sel&&sel.el===el){if(canNext&&pos===sel.n+1)cls=' next add'}else if(can&&pos===1)cls=sel?' next alt':' next'}
           return '<span class="trk-c'+cls+(k&&PR[k-1]!==PR[k]?' cut':'')+'" data-p="'+PR[k]+'"'+(c?' data-el="'+el+'" data-pos="'+pos+'"':'')+'>'+(c?mini(c):'')+'</span>'}).join('')});
+      if(s.ed)h+='<span class="ed-sph" title="研發實付 3–4 分得 1 戰略點；5 分以上得 2 戰略點">'+ic('i-research')+'</span>'+PR.map(function(p,k){var n=p>=5?2:p>=3?1:0;return '<span class="ed-spc'+(n?' on':'')+(k&&PR[k-1]!==p?' cut':'')+'"'+(n?' aria-label="研發實付 '+p+' 分得 '+n+' 戰略點"':'')+'>'+(n?ic('i-edp-sp')+'+'+n:'')+'</span>'}).join('');
       h+='</div><div class="ed-take-examples-strip" aria-label="拿一張得分，兩張免費；補位至右槽，雙色卡兩張、四色卡一張">'+
         '<span class="ed-take-demo-box"><span class="ed-mini-strip" aria-hidden="true"><i class="ed-mini-card"></i></span>→<span class="ed-sym-result">+$</span></span>'+
         '<span class="ed-take-demo-box"><span class="ed-mini-strip" aria-hidden="true"><i class="ed-mini-card"></i><i class="ed-mini-card"></i></span>→<span class="ed-sym-result free">免費</span></span>'+
         '<span class="ed-take-demo-box">補位 →<i class="ed-mini-slot-right" aria-hidden="true"></i>｜<i class="ed-mini-card dual" aria-hidden="true"></i>×2 <i class="ed-mini-card quad" aria-hidden="true"></i>×1</span></div>'+
-        (s.ed?'<div class="ed-trk-sp" aria-label="研發實付 3 至 4 分得 1 戰略點，5 分以上得 2 戰略點" title="研發實付 3–4 分得 1 戰略點；5 分以上得 2 戰略點">'+ic('i-research')+'<span>'+ic('i-edp-coin')+'3–4<b>→</b>'+ic('i-edp-sp')+'+1</span><span>'+ic('i-edp-coin')+'5+<b>→</b>'+ic('i-edp-sp')+'+2</span></div>':'');tb.innerHTML=h;
+        '';tb.innerHTML=h;
     }
     tb.classList.toggle('tracks',true);tb.classList.toggle('collapsed',collapsed);tb.classList.toggle('user-open',!!T.userOpen);$('#mid-row').classList.add('tracks')}
   function renderRecruit(s){
@@ -8757,7 +8766,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=API;else root.QA=A
     var ic2=function(id){return H.ic('i-edp-'+id)};
     $('#ed-victory').innerHTML='<div class="edv-me" aria-label="分數 '+points+'／勝利需求 '+goal+'，還差 '+left+'">'+ic2('coin')+'<b>'+points+'</b><span>/</span>'+ic2('flag')+'<b>'+goal+'</b></div>'+
       '<div class="edv-res"><span aria-label="戰略點">'+ic2('sp')+p.sp+'</span><span aria-label="雷印">'+ic2('boltpoints')+(p.cups||0)+'</span></div>'+
-      '<div class="edv-opp">'+G.players.filter(function(q){return q.i!==ME}).map(function(q){return '<span class="c-'+SEAT[q.i]+'" aria-label="'+q.order+'P"><i></i>'+ic2('coin')+R.total(q,G)+'/'+ic2('flag')+q.winGoal+'</span>'}).join('')+'</div>';
+      '<div class="edv-opp">'+G.players.filter(function(q){return q.i!==ME}).map(function(q){return '<span class="c-'+SEAT[q.i]+'" aria-label="'+q.order+'P：分數 '+R.total(q,G)+'／勝利需求 '+q.winGoal+'、雷印 '+(q.cups||0)+'、手牌 '+q.hand.length+'"><em>'+q.order+'P</em>'+ic2('coin')+R.total(q,G)+'/'+ic2('flag')+q.winGoal+'<u>'+ic2('boltpoints')+(q.cups||0)+'</u><u>'+ic2('card')+q.hand.length+'</u></span>'}).join('')+'</div>';
     var wallet=H.ic('i-skill')+' 戰略點 <b>'+p.sp+'</b>';
     $('#ed-trade-wallet').innerHTML=wallet;
     $('#ed-trade-wallet').setAttribute('aria-label','持有 '+p.sp+' 戰略點');
