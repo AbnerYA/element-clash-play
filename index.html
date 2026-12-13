@@ -3989,6 +3989,12 @@ em.pl-tag.me{
 #view-game #ed-victory .edv-res{display:flex;flex-direction:column;gap:1px;font-weight:800;font-size:12px}
 #view-game #ed-victory .edv-res span,#view-game #ed-victory .edv-opp span{display:flex;align-items:center;gap:2px;margin:0}
 #view-game #ed-victory .edv-res .ic{width:15px;height:15px}
+#view-game #ed-victory .edv-spent{display:flex;flex-direction:column;align-items:center;gap:1px;padding:2px 4px;border:1px dashed #c9a55a;border-radius:6px;color:#fae4b9;font-size:10px;font-weight:800;max-width:84px}
+#view-game #ed-victory .edv-spent.empty{opacity:.55}
+#view-game #ed-victory .edv-spent>.ic{width:13px;height:13px;flex:none}
+#view-game #ed-victory .edv-spent span{display:grid;grid-template-columns:repeat(2,auto);gap:0 4px}
+#view-game #ed-victory .edv-spent i{display:inline-flex;align-items:center;gap:1px;font-style:normal}
+#view-game #ed-victory .edv-spent i .ic{width:11px;height:11px}
 #view-game #ed-victory .edv-opp{margin-left:auto;display:flex;flex-direction:column;gap:1px;font-size:11px;font-weight:800}
 #view-game #ed-victory .edv-opp i{width:9px;height:9px;border-radius:50%;background:var(--pc);margin-right:2px}
 #view-game #ed-victory .edv-opp .ic{width:12px;height:12px}
@@ -4077,14 +4083,14 @@ em.pl-tag.me{
 .ed-v10 #app #ed-commerce #trade-board .trk-stop{min-height:28px;z-index:2}
 .ed-v10 #app #ed-commerce #trade-board.tracks:not(.collapsed){height:160px!important;min-height:160px!important}
 .ed-v10 #app #ed-commerce #trade-board.tracks:not(.collapsed) .trk-stop{top:120px!important}
-.ed-v10 #app #ed-commerce #trade-board.tracks:not(.collapsed){height:178px!important;min-height:178px!important}
-.ed-v10 #app #ed-commerce #trade-board .trk-grid{height:113px!important;grid-template-rows:14px repeat(4,17px) 15px!important}
-.ed-v10 #app #ed-commerce #trade-board.tracks:not(.collapsed) .trk-stop{top:142px!important;right:auto!important;left:50%;transform:translateX(-50%);white-space:nowrap}
-#view-game .ed-sph{display:grid;place-items:center}
-#view-game .ed-sph .ic{width:12px;height:12px;color:#c9a55a}
-#view-game .ed-spc{display:flex;align-items:center;justify-content:center;height:15px;border-radius:3px;font-size:9px;font-weight:900;color:#fae4b9;white-space:nowrap}
-#view-game .ed-spc.on{background:#3a2a12;box-shadow:inset 0 0 0 1px #c9a55a99}
-#view-game .ed-spc .ic{width:10px;height:10px;flex:none}
+.ed-v10 #app #ed-commerce #trade-board.tracks:not(.collapsed) .trk-stop{top:125px!important;right:auto!important;left:50%;transform:translateX(-50%);white-space:nowrap}
+#bid-board #ed-rsp{position:absolute;top:-7px;right:6px;z-index:3;display:flex;align-items:center;gap:4px;padding:1px 5px;border:1px solid #c9a55a;border-radius:6px;background:#1b1410;color:#fae4b9;font-size:10px;font-weight:800;line-height:12px}
+#bid-board #ed-rsp span{display:inline-flex;align-items:center;gap:1px}
+#bid-board #ed-rsp b{color:#c9a55a;margin:0 1px}
+#bid-board #ed-rsp .ic{width:12px;height:12px}
+#app #trade-board .trk-c.ed-rbuy{outline:2px solid #c9a55a;outline-offset:-2px;filter:saturate(.6) brightness(.8);position:relative}
+#app #trade-board .trk-c.ed-rbuy::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,#c9a55a55 0 3px,transparent 3px 6px);pointer-events:none}
+#bid-board #ed-rsch .ed-rbtn.pv{cursor:default;opacity:.85;border-style:dashed}
 /* 外交圖示、名稱和棋子各有自己的列，五星首達獎勵與名稱同列。 */
 .ed-v10 #app #tech-board #tech-grid.horiz{height:auto;grid-template-rows:16px repeat(4,minmax(50px,auto))}
 .ed-v10 #app #tech-board #tech-grid.horiz .tc.ms{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:13px auto 10px}
@@ -4337,6 +4343,7 @@ em.pl-tag.me{
       <div id="center">
         <section class="panel" id="bid-board">
           <span class="plaque">研發</span>
+          <div id="ed-rsp" aria-label="研發實付 3 至 4 分得 1 戰略點，5 分以上得 2 戰略點" title="研發實付 3–4 分得 1 戰略點；5 分以上得 2 戰略點"><span><svg class="ic"><use href="#i-edp-coin"/></svg>3–4<b>→</b><svg class="ic"><use href="#i-edp-sp"/></svg>+1</span><span><svg class="ic"><use href="#i-edp-coin"/></svg>5+<b>→</b><svg class="ic"><use href="#i-edp-sp"/></svg>+2</span></div>
           <div id="ed-rsch"></div>
           <div id="bid-cards"></div>
         </section>
@@ -5431,10 +5438,11 @@ em.pl-tag.me{
         '<span class="ed-market-motto">從軌道左邊拿：1 張得分、2 張免費</span><div class="trk-grid"><span class="trk-h"></span>'+PR.map(function(p,k){return '<span class="trk-p'+(k&&PR[k-1]!==p?' cut':'')+'" data-p="'+p+'">'+p+'</span>'}).join('');
       ELS.forEach(function(el){var row=T.cards[el],pos=0,can=(T.opts||[]).some(function(o){return o.el===el});
         var canNext=sel&&sel.el===el&&(T.opts||[]).some(function(o){return o.el===el&&o.n===sel.n+1});
+        var rb=(T.rbuy||{})[el]||[];
         h+='<span class="trk-el el-'+el+(can?' can':'')+'" data-pick="'+el+'">'+ic('i-'+el)+arrHtml(el)+'</span>'+row.map(function(c,k){var cls='';
+          if(c&&rb.indexOf(k)>=0)return '<span class="trk-c ed-rbuy'+(k&&PR[k-1]!==PR[k]?' cut':'')+'" data-p="'+PR[k]+'" title="研發買下，放進花費區">'+mini(c)+'</span>';
           if(c){pos++;if(sel&&sel.el===el&&pos<=sel.n)cls=' sel';else if(sel&&sel.el===el){if(canNext&&pos===sel.n+1)cls=' next add'}else if(can&&pos===1)cls=sel?' next alt':' next'}
           return '<span class="trk-c'+cls+(k&&PR[k-1]!==PR[k]?' cut':'')+'" data-p="'+PR[k]+'"'+(c?' data-el="'+el+'" data-pos="'+pos+'"':'')+'>'+(c?mini(c):'')+'</span>'}).join('')});
-      if(s.ed)h+='<span class="ed-sph" title="研發實付 3–4 分得 1 戰略點；5 分以上得 2 戰略點">'+ic('i-research')+'</span>'+PR.map(function(p,k){var n=p>=5?2:p>=3?1:0;return '<span class="ed-spc'+(n?' on':'')+(k&&PR[k-1]!==p?' cut':'')+'"'+(n?' aria-label="研發實付 '+p+' 分得 '+n+' 戰略點"':'')+'>'+(n?ic('i-edp-sp')+'+'+n:'')+'</span>'}).join('');
       h+='</div><div class="ed-take-examples-strip" aria-label="拿一張得分，兩張免費；補位至右槽，雙色卡兩張、四色卡一張">'+
         '<span class="ed-take-demo-box"><span class="ed-mini-strip" aria-hidden="true"><i class="ed-mini-card"></i></span>→<span class="ed-sym-result">+$</span></span>'+
         '<span class="ed-take-demo-box"><span class="ed-mini-strip" aria-hidden="true"><i class="ed-mini-card"></i><i class="ed-mini-card"></i></span>→<span class="ed-sym-result free">免費</span></span>'+
@@ -6237,22 +6245,31 @@ function* edMeteor(G,p,when){
   yield {ev:'skill',p:p.i,sk:'雷爆'};
   yield* edMove(G,p,G.lanes[choice.lane],G.C.METEOR_DMG,'雷爆');
 }
+/* 特化版研發：實際從軌道買下所需的牌（同屬性需 2 張＝該軌最便宜的 2 張），買下的牌放進自己的花費區，下個自己回合開始放回軌道 */
+function edResearchBuy(G,p,id){
+  var rc=RCARDS[id],need={},costs=[],off=has(p,'water',4)?G.C.SPRING_BUY:0;
+  rc.req.forEach(function(el){need[el]=(need[el]||0)+1});
+  for(var el in need){var got=0;
+    for(var sl=0;sl<TRACK_PRICE.length&&got<need[el];sl++)if(G.tracks[el][sl]>=0){costs.push({el:el,slot:sl,price:Math.max(0,TRACK_PRICE[sl]-off)});got++}
+    if(got<need[el])return null}
+  return {costs:costs,need:need};
+}
 function edTradeOptions(G,p){
   var tax=edTax(G,p), opts=[], spring=has(p,'water',4);
   var research=G.rdisp.flatMap(function(item,slot){
     if(!item)return [];
-    var rc=RCARDS[item.id];
-    if(rc.req.some(function(el){return trackLow(G,el)<0}))return [];
-    var costs=rc.req.map(function(el){return {el:el,price:Math.max(0,trackPrice(G,el)-(spring?G.C.SPRING_BUY:0))}});
+    var rc=RCARDS[item.id], buy=edResearchBuy(G,p,item.id);
+    if(!buy)return [];
+    var costs=buy.costs;
     var fee=rc.reqPts||0, pay=costs.reduce(function(total,part){return total+part.price},fee+tax);
-    return p.score>=pay?[{act:'research',n:1,pay:pay,tax:tax,fee:fee,id:item.id,slot:slot,costs:costs,sp:pay>=5?2:pay>=3?1:0}]:[];
+    return p.score>=pay?[{act:'research',n:1,pay:pay,tax:tax,fee:fee,id:item.id,slot:slot,costs:costs,need:buy.need,sp:pay>=5?2:pay>=3?1:0}]:[];
   });
   for(var el of ELS){
     var slot=trackLow(G,el);
     if(slot<0)continue;
     opts.push({act:'take',el:el,n:1,pay:0,gain:TRACK_PRICE[slot]*G.C.TAKE1_MUL+(spring?G.C.SPRING:0)});
     if(G.tracks[el].slice(slot+1).some(function(c){return c>=0}))opts.push({act:'take',el:el,n:2,pay:0});
-    research.forEach(function(option){opts.push(Object.assign({el:el},option))});
+    research.forEach(function(option){if(trackCount(G,el)>(option.need[el]||0))opts.push(Object.assign({el:el},option))});
   }
   return opts;
 }
@@ -6267,6 +6284,9 @@ function* edTrade(G,p){
     yield {ev:'trackTake',p:p.i,el:x.el,n:x.n,cards:cards,pay:0,gain:x.gain};
     if(x.gain)addScore(G,p,x.gain,'take1');
   }else{
+    var bought=x.costs.map(function(part){var bc=G.tracks[part.el][part.slot];G.tracks[part.el][part.slot]=-1;return bc});
+    (p.spent=p.spent||[]).push({cards:bought,lane:null,el:null,research:x.id});
+    yield {ev:'edBuy',p:p.i,id:x.id,cards:bought};
     var c=takeTrack(G,x.el);
     addScore(G,p,-x.pay,'buy');
     p.hand.push(c);
@@ -8747,6 +8767,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=API;else root.QA=A
       var needTrade=isTradePickPrompt(pending&&pending.y)||(pending&&pending.y.p===ME&&pending.y.kind==='edTrade');
       var tradeOpen=tradeManual!=null?tradeManual:needTrade;
       s.tracks.opts=myTrade?pending.y.opts.filter(function(o){return o.act!=='research'}):[];s.tracks.sel=myTrade?TSEL:null;
+      s.tracks.rbuy=null;if(myTrade&&pending.y.kind==='edTrade'&&RSEL!=null&&pending.y.opts[RSEL]&&pending.y.opts[RSEL].costs){s.tracks.rbuy={};pending.y.opts[RSEL].costs.forEach(function(part){(s.tracks.rbuy[part.el]=s.tracks.rbuy[part.el]||[]).push(part.slot)})}
       s.tracks.collapsed=!tradeOpen;s.tracks.userOpen=(tradeManual===true&&!needTrade)}
     return s;
   }
@@ -8765,7 +8786,8 @@ if(typeof module!=='undefined'&&module.exports)module.exports=API;else root.QA=A
     var p=P(ME), points=R.total(p,G), goal=p.winGoal, left=Math.max(0,goal-points);
     var ic2=function(id){return H.ic('i-edp-'+id)};
     $('#ed-victory').innerHTML='<div class="edv-me" aria-label="分數 '+points+'／勝利需求 '+goal+'，還差 '+left+'">'+ic2('coin')+'<b>'+points+'</b><span>/</span>'+ic2('flag')+'<b>'+goal+'</b></div>'+
-      '<div class="edv-res"><span aria-label="戰略點">'+ic2('sp')+p.sp+'</span><span aria-label="雷印">'+ic2('boltpoints')+(p.cups||0)+'</span></div>'+
+      '<div class="edv-res"><span aria-label="戰略點">'+ic2('sp')+p.sp+'</span><span aria-label="雷印">'+ic2('boltpoints')+(p.cups||0)+'</span></div>'+(function(){var cnt={},tot=0;(p.spent||[]).forEach(function(x){x.cards.forEach(function(c){var e=R.elOf(c);cnt[e]=(cnt[e]||0)+1;tot++})});
+        return '<div class="edv-spent'+(tot?'':' empty')+'" aria-label="花費區 '+tot+' 張，下個你的回合開始放回貿易區" title="花費區：研發買的牌、用完的軍隊牌放這裡，下個你的回合開始放回貿易區">'+ic2('start')+'<span>'+(tot?R.ELS.filter(function(e){return cnt[e]}).map(function(e){return '<i>'+H.ic('i-'+e)+cnt[e]+'</i>'}).join(''):'0')+'</span></div>'})()+
       '<div class="edv-opp">'+G.players.filter(function(q){return q.i!==ME}).map(function(q){return '<span class="c-'+SEAT[q.i]+'" aria-label="'+q.order+'P：分數 '+R.total(q,G)+'／勝利需求 '+q.winGoal+'、雷印 '+(q.cups||0)+'、手牌 '+q.hand.length+'"><em>'+q.order+'P</em>'+ic2('coin')+R.total(q,G)+'/'+ic2('flag')+q.winGoal+'<u>'+ic2('boltpoints')+(q.cups||0)+'</u><u>'+ic2('card')+q.hand.length+'</u></span>'}).join('')+'</div>';
     var wallet=H.ic('i-skill')+' 戰略點 <b>'+p.sp+'</b>';
     $('#ed-trade-wallet').innerHTML=wallet;
@@ -9063,7 +9085,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=API;else root.QA=A
       await sleep(440);break}
     case 'rlose':{var rl=$('#bid-cards .rc[data-slot="'+e.slot+'"]');log(e.p,'外交','出價 '+e.n+' 張搶外交卡 #'+G.rdisp[e.slot].id+'，沒贏 '+nm(e.vs)+'，收回。');if(rl)A.float(rl,'沒搶到','dmg');render();await sleep(650);break}
     case 'frontIncome': A.float(seatStat(e.p,'score'),'+'+e.n,'gain');log(e.p,'回合','推線收入 +'+e.n+' 分。');render();await sleep(450);break;
-    case 'spentBack': log(e.p,'回合','上回合用完的 '+e.n+' 張牌放回傭兵貿易軌。');render();await sleep(300);break;
+    case 'spentBack': log(e.p,'回合','花費區的 '+e.n+' 張牌放回傭兵貿易軌。');render();await sleep(300);break;
     case 'rrefill': render();await sleep(300);break;
     case 'rwin': log(e.p,'外交','得標外交卡 #'+e.id+'（'+rdesc(e.id)+'）。');A.float(seatStat(e.p,'score'),'得標 #'+e.id,'word');render();await sleep(550);break;
     case 'edMove': log(e.p,'auto',e.why+'：戰線 '+e.from+' → '+e.to);break;
@@ -9071,6 +9093,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=API;else root.QA=A
     case 'edAttackMarks': log(e.p,'auto',H.edMark('knife').repeat(e.knife)+H.edMark('lightning').repeat(e.lightning));break;
     case 'edShieldMark': log(e.p,'auto',H.edMark('shield')+' 擋下一刀');break;
     case 'edCounterKnife': log(e.p,'auto',H.edMark('shield')+' 地軍翻面 '+H.edMark('lightning').repeat(e.n));break;
+    case 'edBuy': log(e.p,'auto','研發買下 '+e.cards.length+' 張牌，放進花費區（下個自己回合開始放回貿易軌）');render();await sleep(250);break;
     case 'edResearch': log(e.p,'auto','研發 #'+e.id+'，支付 '+e.pay+' 分'+(e.sp?'，獲得 '+e.sp+' 戰略點':''));break;
     case 'edSiege': log(e.p,'auto','主塔失守：勝利需求 ＋'+e.n);break;
     case 'rclaim': break;
@@ -9900,11 +9923,11 @@ if(typeof module!=='undefined'&&module.exports)module.exports=API;else root.QA=A
   function renderEdRsch(){var bx=$('#ed-rsch');if(!bx)return;var y=pending&&pending.y;
     if(!G||!y||y.p!==ME||y.kind!=='edTrade'){bx.innerHTML='';bx.style.display='none';return}
     var ts=$('#trk-stop');if(ts){var ro=RSEL!=null?y.opts[RSEL]:null;ts.innerHTML=ro?'交易・'+H.ic('i-research')+' <b>−'+ro.pay+'</b>'+H.ic('i-trophy')+(ro.sp?' <b>+'+ro.sp+'</b>'+H.ic('i-skill'):''):ts.innerHTML.replace('停止・','交易・')}
-    if(!TSEL||TSEL.n!==1){bx.innerHTML='';bx.style.display='none';return}
-    var cols=G.rdisp.map(function(){return []}),any=0;y.opts.forEach(function(x,k){if(x.act!=='research'||x.el!==TSEL.el||!cols[x.slot])return;any++;cols[x.slot].push('<button type="button" class="ed-rbtn'+(RSEL===k?' on':'')+'" data-edr="'+k+'" title="'+x.costs.map(function(part){return EN[part.el]+' '+part.price}).join(' ＋ ')+(x.fee?' ＋ 固定費 '+x.fee:'')+(x.tax?' ＋ 失守加價 '+x.tax:'')+'，合計 '+x.pay+' 分">'+H.ic('i-research')+'<b>−'+x.pay+'</b>'+H.ic('i-trophy')+(x.sp?'<span><b>+'+x.sp+'</b>'+H.ic('i-skill')+'</span>':'')+'</button>')});
+    var pv=!TSEL||TSEL.n!==1,seen={};
+    var cols=G.rdisp.map(function(){return []}),any=0;y.opts.forEach(function(x,k){if(x.act!=='research'||!cols[x.slot])return;if(pv?seen[x.slot]:x.el!==TSEL.el)return;seen[x.slot]=1;any++;cols[x.slot].push('<button type="button" class="ed-rbtn'+(pv?' pv':'')+(RSEL===k?' on':'')+'"'+(pv?' tabindex="-1"':' data-edr="'+k+'"')+' title="'+x.costs.map(function(part){return EN[part.el]+' '+part.price}).join(' ＋ ')+(x.fee?' ＋ 固定費 '+x.fee:'')+(x.tax?' ＋ 失守加價 '+x.tax:'')+'，合計 '+x.pay+' 分">'+H.ic('i-research')+'<b>−'+x.pay+'</b>'+H.ic('i-trophy')+(x.sp?'<span><b>+'+x.sp+'</b>'+H.ic('i-skill')+'</span>':'')+'</button>')});
     if(!any){bx.innerHTML='';bx.style.display='none';return}
     bx.style.display='';bx.innerHTML=cols.map(function(c){return '<div class="ed-rcol">'+c.join('')+'</div>'}).join('');
-    (function(){var cs=$$('#bid-cards > *'),bl=bx.getBoundingClientRect().left;y.opts.forEach(function(x,k){if(x.act!=='research'||x.el!==TSEL.el)return;var cd=$('#bid-cards .rc[data-slot="'+x.slot+'"]');if(cd){cd.classList.add('ed-rcan');if(RSEL===k)cd.classList.add('ed-ron')}});$$('#ed-rsch .ed-rcol').forEach(function(col,i){var c=cs[i];if(!c)return;var r=c.getBoundingClientRect();col.style.left=(r.left-bl)+'px';col.style.width=r.width+'px'});var mh=0;$$('#ed-rsch .ed-rcol').forEach(function(col){mh=Math.max(mh,col.offsetHeight)});bx.style.height=mh+'px'})()}
+    (function(){var cs=$$('#bid-cards > *'),bl=bx.getBoundingClientRect().left;if(!pv)y.opts.forEach(function(x,k){if(x.act!=='research'||x.el!==TSEL.el)return;var cd=$('#bid-cards .rc[data-slot="'+x.slot+'"]');if(cd){cd.classList.add('ed-rcan');if(RSEL===k)cd.classList.add('ed-ron')}});$$('#ed-rsch .ed-rcol').forEach(function(col,i){var c=cs[i];if(!c)return;var r=c.getBoundingClientRect();col.style.left=(r.left-bl)+'px';col.style.width=r.width+'px'});var mh=0;$$('#ed-rsch .ed-rcol').forEach(function(col){mh=Math.max(mh,col.offsetHeight)});bx.style.height=mh+'px'})()}
   function renderBid(){var box=$('#bid-cards');if(!box||!G)return;
     if(!G.C.BID){$('#bid-board').style.display='none';return}
     box.innerHTML=G.rdisp.map(function(s,k){if(!s)return '<div class="rc empty"></div>';var rc=R.RCARDS[s.id],b=s.bid;
