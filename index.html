@@ -3972,6 +3972,9 @@ em.pl-tag.me{
 #view-game .ed-army.el-water{background:linear-gradient(90deg,#3f8fe0,#3f8fe0cc)}#view-game .ed-army.el-fire{background:linear-gradient(90deg,#e0533a,#e0533acc)}
 #view-game .ed-army>.ic.el{display:inline-block!important;width:18px!important;height:18px!important;flex:none;position:static!important;opacity:1!important;margin-left:3px;filter:drop-shadow(0 1px 1px #000)}
 #view-game .ed-army{padding-right:14px!important}
+#view-game .ed-army .ed-newtag{position:absolute;top:-8px;left:-7px;z-index:3;width:17px;height:17px;display:grid;place-items:center;filter:drop-shadow(0 1px 2px #000c)}
+#view-game .ed-army .ed-newtag .ic{width:17px!important;height:17px!important;display:block!important;opacity:1!important}
+#view-game .ed-army.ed-new{box-shadow:0 0 0 1.5px #e0c34a,0 0 7px #e0c34a99}
 #view-game .ed-army .ed-army-bar{width:1px;align-self:stretch;margin:4px 1px;background:#fff8}
 #view-game .ed-army .ed-piece-row,#view-game .ed-army .ed-piece{display:inline-flex;align-items:center;gap:2px;background:none;border:0;padding:0}
 #view-game .ed-army .ed-flip{width:11px;height:11px}
@@ -5140,7 +5143,7 @@ em.pl-tag.me{
     return '<span class="ed-piece">'+marks+'</span><b class="ed-piece-count" aria-label="剩 '+a.faces.length+' 片">'+a.faces.length+'</b>';
   }
   function chip(a){
-    if(a.faces)return '<div class="chip ed-army el-'+a.el+'" data-el="'+a.el+'" data-id="'+a.id+'">'+ic('i-'+a.el,'el')+'<i class="ed-army-bar"></i><span class="ed-piece-row">'+edPieces(a)+'</span>'+edMark('shield').repeat((a.shield||0)*(a.rock?2:1))+'</div>';
+    if(a.faces)return '<div class="chip ed-army el-'+a.el+(a.fresh?' ed-new':'')+'" data-el="'+a.el+'" data-id="'+a.id+'"'+(a.fresh?' title="新軍隊：下次開戰前先判定是否被克制（被克制 −1 片）"':'')+'>'+(a.fresh?'<span class="ed-newtag" aria-label="新軍隊">'+ic('i-edp-newtag')+'</span>':'')+ic('i-'+a.el,'el')+'<i class="ed-army-bar"></i><span class="ed-piece-row">'+edPieces(a)+'</span>'+edMark('shield').repeat((a.shield||0)*(a.rock?2:1))+'</div>';
     var e=EL[a.el];
     return '<div class="chip el-'+a.el+'" data-el="'+a.el+'"'+(a.id!=null?' data-id="'+a.id+'"':'')+'>'+ic('i-'+a.el,'el')+'<b>'+e.p+'</b>'+ic('i-sword','sw')+
       '<i class="stk">×'+a.n+'</i>'+(a.shield?'<span class="shd">🛡'+a.shield+'</span>':'')+(a.fresh?'<span class="nw">新'+(a.fresh>1?'×'+a.fresh:'')+'</span>':'')+'</div>';
@@ -6228,6 +6231,7 @@ function* edWar(G,p){
       for(var k=0;k<repeats&&army.n&&!G.over;k++){
         var flip=army.el==='fire'&&!army.faces[0];
         var knives=has(p,'fire',6)?2:1;
+        yield {ev:'edStrike',p:i,lane:lane.key,army:army.id,el:army.el,left:army.n,flip:flip};
         if(flip)army.faces[0]=true;else army.faces.shift();
         yield* edKnives(G,p,lane,knives,flip&&has(p,'fire',2)?1:0);
         if(army.el==='water'&&!G.over&&edPosition(lane,i)<0)yield* edMove(G,p,lane,1,'回血');
@@ -9067,6 +9071,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=API;else root.QA=A
       render();await sleep(400);break;}
     case 'tokenCheck': await judge(e); break;
     case 'counter':{var self=G.C.COUNTER_SELF&&!e.selfHit,loss=e.loss||1,sv=sideEl(e.lane,self?e.p:e.def),vc=sv&&sv.querySelector('.chip');
+      if(G.C.ED_SPECIAL){vc=$('#battle-ring .chip[data-id="'+e.victim+'"]');sv=vc}
       if(e.selfHit){A.float(sideEl(e.lane,e.def)||$('#view-game'),'被克制！−'+loss+' 片','dmg');if(vc){UI.fx(vc,'hit');A.burst(vc,'fire')}log(e.def,'開戰','被 '+nm(e.p)+' 的軍隊克制，自己這支 <span class="lg-dmg">−'+loss+' 片</span>。');}
       else{A.float(sideEl(e.lane,e.p)||$('#view-game'),self?'克制！+1 片':'克制！','word');if(vc){UI.fx(vc,self?'score':'hit');if(!self)A.burst(vc,'fire')}log(e.p,'開戰','克制 '+nm(e.def)+' 的軍隊，'+(self?'自己這支 +1 片':'對方 <span class="lg-dmg">−'+loss+' 片</span>')+'。');}
       await sleep(700);render();break;}
@@ -9088,7 +9093,8 @@ if(typeof module!=='undefined'&&module.exports)module.exports=API;else root.QA=A
     case 'spentBack': log(e.p,'回合','花費區的 '+e.n+' 張牌放回傭兵貿易軌。');render();await sleep(300);break;
     case 'rrefill': render();await sleep(300);break;
     case 'rwin': log(e.p,'外交','得標外交卡 #'+e.id+'（'+rdesc(e.id)+'）。');A.float(seatStat(e.p,'score'),'得標 #'+e.id,'word');render();await sleep(550);break;
-    case 'edMove': log(e.p,'auto',e.why+'：戰線 '+e.from+' → '+e.to);break;
+    case 'edStrike':{render();var sc=$('#battle-ring .chip[data-id="'+e.army+'"]');if(sc){UI.fx(sc,'hit');A.float(sc,e.flip?'翻面':'−1 片','dmg')}await sleep(450);break;}
+    case 'edMove': log(e.p,'auto',e.why+'：戰線 '+e.from+' → '+e.to);render();await sleep(250);break;
     case 'edLandmark': log(e.p,'auto',(e.recover?'收復':'攻下')+e.name+(e.reward?'，勝利需求 −'+e.reward:'')+(e.sp?'，獲得 '+e.sp+' 戰略點':''));break;
     case 'edAttackMarks': log(e.p,'auto',H.edMark('knife').repeat(e.knife)+H.edMark('lightning').repeat(e.lightning));break;
     case 'edShieldMark': log(e.p,'auto',H.edMark('shield')+' 擋下一刀');break;
