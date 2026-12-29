@@ -1,0 +1,31 @@
+ 
+
+ 
+.ed-tcard.edtc-on .ed-tcard-art.edtc-img{opacity:1;object-fit:cover;object-position:center 30%}
+.ed-tcard.edtc-on.el-wind{border-color:var(--wind,#2FA37C)}
+.ed-tcard.edtc-on.el-earth{border-color:var(--earth,#B07A3A)}
+.ed-tcard.edtc-on.el-water{border-color:var(--water,#3A86D6)}
+.ed-tcard.edtc-on.el-fire{border-color:var(--fire,#E0553A)}
+.ed-tcard.edtc-on{border-width:2.5px}
+
+ 
+#control #player-hand .ed-hand-card.edtc-on .ed-hand-card-img.edtc-img{outline:2.5px solid #5A4942;outline-offset:-2.5px}
+#control #player-hand .ed-hand-card.edtc-on.el-wind .ed-hand-card-img.edtc-img{outline-color:var(--wind,#2FA37C)}
+#control #player-hand .ed-hand-card.edtc-on.el-earth .ed-hand-card-img.edtc-img{outline-color:var(--earth,#B07A3A)}
+#control #player-hand .ed-hand-card.edtc-on.el-water .ed-hand-card-img.edtc-img{outline-color:var(--water,#3A86D6)}
+#control #player-hand .ed-hand-card.edtc-on.el-fire .ed-hand-card-img.edtc-img{outline-color:var(--fire,#E0553A)}
+
+ 
+#info-pop .edtc-row{align-items:center}
+#info-pop .edtc-strip{display:grid;grid-template-columns:repeat(2,11px);gap:1px;flex:none;font-size:9px;line-height:0}
+#info-pop .edtc-mini{display:block;width:11px;height:14px;object-fit:cover;object-position:center 25%;border-radius:2px;border:1.5px solid #5A4942;box-sizing:border-box}
+#info-pop .edtc-mini.el-wind{border-color:var(--wind,#2FA37C)}
+#info-pop .edtc-mini.el-earth{border-color:var(--earth,#B07A3A)}
+#info-pop .edtc-mini.el-water{border-color:var(--water,#3A86D6)}
+#info-pop .edtc-mini.el-fire{border-color:var(--fire,#E0553A)}
+
+ 
+.ed-tcard.edtc-on.edtc-any{border-color:transparent;background:linear-gradient(#FFFBF4,#FFFBF4) padding-box,conic-gradient(var(--wind,#2FA37C) 0 25%,var(--earth,#B07A3A) 0 50%,var(--water,#3A86D6) 0 75%,var(--fire,#E0553A) 0) border-box}
+#control #player-hand .ed-hand-card.edtc-on.edtc-any .ed-hand-card-img.edtc-img{outline:none;box-sizing:border-box;border:2.5px solid transparent!important;background:conic-gradient(var(--wind,#2FA37C) 0 25%,var(--earth,#B07A3A) 0 50%,var(--water,#3A86D6) 0 75%,var(--fire,#E0553A) 0) border-box}
+#info-pop .edtc-strip.edtc-strip-one{display:block;width:23px}
+#info-pop .edtc-strip-one .edtc-mini.el-all{width:23px;height:29px;border:none;padding:1.5px;background:conic-gradient(var(--wind,#2FA37C) 0 25%,var(--earth,#B07A3A) 0 50%,var(--water,#3A86D6) 0 75%,var(--fire,#E0553A) 0)}
